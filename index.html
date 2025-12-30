@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى زهراء ❤️</title>
+    <style>
+        body { 
+            background-color: #fce7f3; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            margin: 0; 
+            overflow: hidden; 
+            text-align: center;
+        }
+        .card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 25px; 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1); 
+            width: 85%; 
+            max-width: 400px; 
+            transition: all 0.5s ease;
+        }
+        h1 { color: #be185d; font-size: 22px; line-height: 1.5; }
+        p { color: #db2777; font-size: 18px; }
+        button { 
+            background-color: #f472b6; 
+            color: white; 
+            border: none; 
+            padding: 15px 25px; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            margin: 10px; 
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(244, 114, 182, 0.4);
+        }
+        button:active { transform: scale(0.95); }
+        .hidden { display: none; }
+        img { width: 150px; border-radius: 15px; margin-bottom: 15px; }
+        #noBtn { background-color: #94a3b8; position: relative; }
+    </style>
+</head>
+<body>
+
+    <div id="step1" class="card">
+        <h1>زهراء.. عندي هدية الج كلش راح تحبيها.. ✨</h1>
+        <button onclick="nextStep(2)">شنو هي؟ شوقتني! 😍</button>
+    </div>
+
+    <div id="step2" class="card hidden">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIwdXN4bm94ZnR4Znd4Znd4Znd4Znd4Znd4Znd4Znd4Znd4Znd4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/m8f081X6S0m0E/giphy.gif">
+        <h1>هلو زوزو.. قبل الهدية عندي سؤال!</h1>
+        <button onclick="nextStep(3)">اسأل يا عيوني ❤️</button>
+    </div>
+
+    <div id="step3" class="card hidden">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHR4bm94ZnR4Znd4Znd4Znd4Znd4Znd4Znd4Znd4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/11S7aQol9mdPva/giphy.gif">
+        <h1>تحبين حيدر لو لا؟ 🤔💖</h1>
+        <button onclick="nextStep(4)">أحبه وأموت عليه ❤️</button>
+        <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">لا 😜</button>
+    </div>
+
+    <div id="step4" class="card hidden">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHR4bm94ZnR4Znd4Znd4Znd4Znd4Znd4Znd4Znd4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l41lTfuxVpIf4D6AU/giphy.gif">
+        <h1 style="color: #e11d48;">يا روحي أنتي! ❤️</h1>
+        <p>"رُقّت بِيُوسُفَ جَمالِكَ الأقوالُ.."</p>
+        <p style="font-weight: bold;">أعشقج زهراء.. أنتي أحلى هدية بحياتي</p>
+        <p style="font-size: 14px; color: #941142;">- من حيدر المشتاق</p>
+    </div>
+
+    <script>
+        function nextStep(step) {
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            document.getElementById('step' + step).classList.remove('hidden');
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>
